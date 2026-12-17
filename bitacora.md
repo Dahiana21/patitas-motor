@@ -30,3 +30,27 @@ cola                    -> nodo
 
 cabeza -> nodo -> nodo -> nuevo -> null
 cola                   -> nuevo
+
+Dibujos de la funcion eliminar(condicion)
+1. Eliminar la cabeza
+Antes: cabeza -> nodo1 -> nodo2 -> nodo3 -> null
+Despues: cabeza -> nodo2 -> nodo3 -> null
+2. Eliminar un nodo intermedio
+Antes: cabeza -> nodo1 -> nodo2 -> nodo3 -> null
+Despues: cabeza -> nodo1 -> nodo3 -> null
+3. Eliminar la cola
+Antes: cabeza -> nodo1 -> nodo2 -> nodo3 -> null
+Despues: cabeza -> nodo1 -> nodo2 -> null
+
+Complejidad de las operaciones
+
+- agregarAlInicio() → O(1): No necesita recorrer la lista porque agrega directamente el nuevo nodo al inicio.
+- agregarAlInicio() → O(1): No necesita recorrer la lista porque agrega directamente el nuevo nodo al inicio.
+- recorrer() → O(n): Debe visitar todos los nodos de la lista.
+- aArreglo() → O(n): Recorre todos los nodos para guardar sus datos en un arreglo.
+- estaVacia() → O(1): Solo comprueba si el tamaño es cero.
+- obtenerTamanio() → O(1): Devuelve directamente el tamaño almacenado.
+- buscar() → O(n): En el peor caso, debe recorrer toda la lista para encontrar un dato.
+- insertarDespuesDe() → O(n): Primero debe buscar el nodo que cumple la condición. Cuando lo encuentra, la inserción se realiza en O(1).
+- eliminar() → O(n): En el peor caso, debe recorrer toda la lista para encontrar el nodo que queremos eliminar. Si elimina la cabeza, tarda O(1).
+
