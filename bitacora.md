@@ -93,5 +93,34 @@ ListaEnlazada – O(1): Solo debemos actualizar la cabeza para que apunte al seg
 
 Arreglo – O(n): Con shift(), los elementos restantes deben desplazarse una posición.
 
+Cola FIFO
+1. despues encolar a Lola, Toby y Mia
+frente -> lola -> toby -> (final) Mia -> null
+Lola fue la primera en llegar, después Toby y finalmente Mía.
+- frente apunta a Lola porque es la primera mascota que debe ser atendida.
+- final apunta a Mía porque fue la última en llegar.
+2. despues de desencolar una vez
+frente -> Toby -> (final) Mia -> null
+Al desencolar, Lola sale de la fila porque fue la primera en llegar.
+- frente ahora apunta a Toby.
+- final continúa apuntando a Mía.
+- Lola ya no pertenece a la cola.
 
+Comparación de rendimiento de cola.js
+Se realizaron pruebas para comparar una cola implementada con nodos y un arreglo de JavaScript, utilizando 100.000 elementos.
+
+Operacion                              Cola con nodos        Arreglo
+Encolar con 100.000 elementos          27.927 ms             2.65 ms
+Desencolar con 100.000 elementos       5.126 ms              6.142 s
+
+Operacion                              Cola con nodos        Arreglo
+Encolar con 100.000 elementos          O(1)                  O(1)
+Desencolar con 100.000 elementos       O(1)                  O(n)
+
+Al agregar los 100.000 elementos, el arreglo fue más rápido que la cola con nodos porque push() es una operación eficiente y no necesita crear un nodo adicional por cada elemento.Sin embargo, al desencolar, la diferencia fue mucho mayor.
+La cola con nodos tardó solamente 5.126 ms, mientras que el arreglo tardó 6.142 segundos.
+Esto sucede porque nuestra cola solo necesita cambiar la referencia frente para eliminar el primer nodo.
+En cambio, shift() debe desplazar los elementos restantes del arreglo.
+
+Conclusión: La cola implementada con nodos es más eficiente para desencolar grandes cantidades de elementos. Aunque el arreglo fue más rápido al agregar elementos en esta prueba, la cola con nodos ofrece una complejidad constante O(1) tanto para encolar como para desencolar.Por esta razón, una cola basada en nodos es una buena opción para administrar los turnos de la clínica Patitas siguiendo el principio FIFO.
 
