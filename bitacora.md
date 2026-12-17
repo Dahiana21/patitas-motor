@@ -124,3 +124,24 @@ En cambio, shift() debe desplazar los elementos restantes del arreglo.
 
 Conclusión: La cola implementada con nodos es más eficiente para desencolar grandes cantidades de elementos. Aunque el arreglo fue más rápido al agregar elementos en esta prueba, la cola con nodos ofrece una complejidad constante O(1) tanto para encolar como para desencolar.Por esta razón, una cola basada en nodos es una buena opción para administrar los turnos de la clínica Patitas siguiendo el principio FIFO.
 
+Calculo de la simulacion
+Cada consulta dura 20 minutos. Las urgencias tienen prioridad, pero solo se pueden atender las mascotas que ya llegaron.
+
+Orden
+1. Toby  -> 8:00  -> 8:20
+2. Luna  -> 8:20  -> 8:40
+3. Kira  -> 8:40  -> 9:00
+4. Rocky -> 9:00  -> 9:20
+5. Max   -> 9:20  -> 9:40
+6. Simón -> 9:40  -> 10:00
+7. Nala  -> 10:00 -> 10:20
+
+- Toby se atiende primero porque llegó a las 8:00 y no había nadie esperando.
+- Cuando Toby termina, Luna ya llegó y tiene prioridad porque es una urgencia.
+- Después se atiende Kira, que también es una urgencia.
+- A las 9:00 llega Rocky y pasa primero porque es una urgencia.
+- Cuando terminan las urgencias, se atienden Max, Simón y Nala respetando su orden de llegada.
+
+Conclusion: Toby -> Luna -> Kira -> Rocky -> Max -> Simón -> Nala
+La atención comienza a las 8:00 y termina a las 10:20.
+Las urgencias tienen prioridad sobre las consultas generales, pero no interrumpen una atención que ya comenzó.
