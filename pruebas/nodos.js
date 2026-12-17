@@ -1,14 +1,14 @@
-const nodo = require("../src/nodo.js");
+const { Nodo } = require("../src/Nodo.js");
 
-const vacunacion = new nodo({
+const vacunacion = new Nodo({
     fecha:"02/02", motivo: "Vacuna", veterinario: "Dra. Rios", costo: 85000
 })
 
-const controlPeso = new nodo({
+const controlPeso = new Nodo({
     fecha:"15/03", motivo: "Control de peso", veterinario: "Dr. Gómez", costo: 40000
 })
 
-const limpiezaDental = new nodo({
+const limpiezaDental = new Nodo({
     fecha:"20/05", motivo: "Limpieza dental", veterinario: "Dra. Rios", costo: 150000
 })
 
