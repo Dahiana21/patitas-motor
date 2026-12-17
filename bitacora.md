@@ -54,3 +54,44 @@ Complejidad de las operaciones
 - insertarDespuesDe() → O(n): Primero debe buscar el nodo que cumple la condición. Cuando lo encuentra, la inserción se realiza en O(1).
 - eliminar() → O(n): En el peor caso, debe recorrer toda la lista para encontrar el nodo que queremos eliminar. Si elimina la cabeza, tarda O(1).
 
+Comparacion entre lista enlazada y arreglo 
+Operacion                          ListaEnlazada       Arreglo
+Agregar al final                   O(1)                O(1)
+Agregar al inicio                  O(1)                O(n)
+Acceder a la atencion numero k     O(n)                O(1)
+Buscar una atencion                O(n)                O(n)
+Eliminar la primera atencion       O(1)                O(n)
+
+Explicacion de las complejidades
+1. Agregar al final
+
+ListaEnlazada – O(1): Tenemos una referencia a la cola, por lo que podemos agregar directamente un nodo.
+
+Arreglo – O(1) amortizado: Podemos utilizar push() para agregar un elemento al final. Normalmente es una operación rápida.
+
+2. Agregar al inicio
+
+ListaEnlazada – O(1): Solo necesitamos crear un nodo y actualizar la cabeza.
+
+Arreglo – O(n): Con unshift(), los elementos existentes deben desplazarse para dejar espacio al nuevo.
+
+3. Acceder a la atención número k
+
+ListaEnlazada – O(n): Debemos comenzar desde la cabeza y avanzar nodo por nodo hasta encontrar la posición.
+
+Arreglo – O(1): Podemos acceder directamente utilizando un índice, por ejemplo, atenciones[k].
+
+4. Buscar una atención
+
+ListaEnlazada – O(n): En el peor caso, debemos recorrer todos los nodos hasta encontrar la atención.
+
+Arreglo – O(n): En una búsqueda lineal, también debemos revisar los elementos hasta encontrar el que necesitamos.
+
+5. Eliminar la primera atención
+
+ListaEnlazada – O(1): Solo debemos actualizar la cabeza para que apunte al segundo nodo.
+
+Arreglo – O(n): Con shift(), los elementos restantes deben desplazarse una posición.
+
+
+
