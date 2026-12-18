@@ -1,6 +1,6 @@
 # 🐾 Patitas – Motor Veterinario
 
-**Versión:v0.1, v0.2**
+**Versión:v0.1, v0.2, v0.3**
 
 ## Descripción del proyecto
 
