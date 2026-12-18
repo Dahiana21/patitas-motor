@@ -217,3 +217,18 @@ Regresa a Cirugías y suma 2 + 1 = 3.
 Resultado: contarServicios(Cirugías) devuelve 3.
 
 Conclusión: la función se llama a sí misma para contar los servicios de cada subcategoría y suma los resultados.
+
+ERROR AL APLICAR DESCUENTOS RECURSIVOS
+El error más común es aplicar el 10 % de descuento en cada llamada recursiva, porque algunos servicios terminan recibiendo el descuento varias veces.
+
+Ejemplo con Cirugías:
+Esterilización: $630.000 → con descuento: $567.000.
+Limpieza dental: $150.000 → con descuento: $135.000.
+Cirugías: $567.000 + $135.000 = $702.000.
+
+Si aplicamos otro 10 % en Cirugías: $702.000 - $70.200 = $631.800.
+Resultado incorrecto: $631.800.
+Resultado correcto:
+$630.000 + $150.000 = $780.000.
+$780.000 - $78.000 (10 %) = $702.000.
+Conclusión: el descuento debe aplicarse una sola vez al total. Por eso utilizamos sumarPrecios() para sumar recursivamente y precioPaquete() para aplicar el descuento al final.
