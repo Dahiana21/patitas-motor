@@ -181,3 +181,39 @@ En Patitas utilizamos diferentes estructuras según la necesidad:
 - **Map:** encontrar el historial de cada mascota.
 
 Estas estructuras trabajan juntas para registrar las atenciones y administrar correctamente la recepción de la clínica.
+
+Funciones de catalogo
+. contarServicios(categoria)
+
+Caso base: cuando una categoría no tiene subcategorías, devuelve la cantidad de servicios que contiene.
+
+Reducción: la función se llama a sí misma con cada subcategoría, trabajando con una parte más pequeña del catálogo.
+
+Combinación: suma los servicios de la categoría actual con los resultados de todas sus subcategorías.
+
+2. listarCatalogo(categoria, nivel)
+
+Caso base: cuando una categoría no tiene subcategorías, muestra su nombre y sus servicios y termina.
+
+Reducción: llama nuevamente a la función con cada subcategoría, aumentando el nivel en uno.
+
+Combinación: muestra el nombre de la categoría y sus servicios con la sangría correspondiente. Después muestra sus subcategorías, formando la jerarquía completa.
+
+3. profundidad(categoria)
+
+Caso base: cuando una categoría no tiene subcategorías, devuelve 1 porque representa un nivel.
+
+Reducción: llama a la función con cada subcategoría para calcular su profundidad.
+
+Combinación: selecciona la mayor profundidad encontrada y le suma 1 para incluir el nivel actual.
+
+TRAZA DE LA PILA PARA contarServicios
+contarServicios(Cirugías) inicia con 0 servicios.
+Llama a contarServicios(Esterilización), que devuelve 2.
+Regresa a Cirugías y acumula 2 servicios.
+Llama a contarServicios(Limpieza dental), que devuelve 1.
+Regresa a Cirugías y suma 2 + 1 = 3.
+
+Resultado: contarServicios(Cirugías) devuelve 3.
+
+Conclusión: la función se llama a sí misma para contar los servicios de cada subcategoría y suma los resultados.
