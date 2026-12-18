@@ -1,5 +1,7 @@
 const {Recepcion} = require("./Recepcion");
 const recepcion = new Recepcion();
+const {Editor} = require ("./Editor");
+const editor = new Editor();
 
 const llegadas = [
     { hora: 480, mascota: "Toby", tipo: "General", motivo: "Control de vacunas" },
@@ -25,6 +27,8 @@ let totalUrgencias = 0;
 let cantidadUrgencias = 0;
 let totalGenerales = 0;
 let cantidadGenerales = 0;
+let atencionActual = null;
+const reporte = [];
 
 //recorrer el tiempo en la mañana
 for (let minuto = 480; minuto <= 620; minuto++) {
@@ -42,6 +46,32 @@ for (let minuto = 480; minuto <= 620; minuto++) {
         indice++;
     }
 
+    //Registrar la atencion cuando termina y simulacion de error
+    if (atencionActual !== null && minuto >= consultorioLibre) {
+        const atencion = {
+            fecha: "Sabado",
+            motivo: atencionActual.motivo,
+            tipo: atencionActual.tipo,
+            horaAtencion: convertirHora(consultorioLibre - 20),
+            horaFinalizacion: convertirHora(consultorioLibre)
+        };
+
+        if (atencionActual.mascota === "Nala") {
+            editor.agregar("Toby", atencion);
+            console.log("Error la atencion de Nala esta registrada en Toby");
+            editor.deshacer();
+            console.log("El error ya fue corregido");
+            editor.agregar("Nala", atencion);
+            console.log("La atencion de Nala fue registrada correctamente");
+        } else {
+            editor.agregar(atencionActual.mascota, atencion);
+        }
+
+        console.log("Atencion registrada: ", atencionActual.mascota);
+        atencionActual = null;
+    }
+
+
     // Atender cuando el consultorio esté libre
 
     if (minuto >= consultorioLibre) {
@@ -51,6 +81,14 @@ for (let minuto = 480; minuto <= 620; minuto++) {
         if (siguiente !== null) {
 
             const espera = minuto - siguiente.hora;
+
+            reporte.push({
+                mascota: siguiente.mascota,
+                llegada: convertirHora(siguiente.hora),
+                inicio: convertirHora(minuto),
+                fin: convertirHora(minuto + 20),
+                espera: espera
+            });
 
             if(siguiente.tipo === "Urgencia"){
                 totalUrgencias += espera;
@@ -66,6 +104,7 @@ for (let minuto = 480; minuto <= 620; minuto++) {
             console.log("Minutos de espera:", espera);
             console.log("------------------------");
 
+            atencionActual = siguiente;
             consultorioLibre = minuto + 20;
         }
     }
@@ -77,3 +116,35 @@ const promedioGenerales = totalGenerales / cantidadGenerales;
 
 console.log("Promedio de urgencias:", promedioUrgencias.toFixed(2), "minutos");
 console.log("Promedio de generales:", promedioGenerales.toFixed(2), "minutos");
+
+console.log("\nREPORTE FINAL DE ATENCIONES");
+
+for (let i = 0; i < reporte.length; i++) {
+    const atencion = reporte[i];
+    console.log("\nOrden:", i + 1);
+    console.log("Mascota:", atencion.mascota);
+    console.log("Llegada:", atencion.llegada);
+    console.log("Inicio:", atencion.inicio);
+    console.log("Fin:", atencion.fin);
+    console.log("Espera:", atencion.espera, "minutos");
+}
+
+console.log("\nHISTORIALES CLINICOS ACTUALIZADOS");
+
+for (const [mascota, historial] of editor.registro.historiales) {
+    console.log("\nMascota:", mascota);
+    historial.recorrer((atencion) => {
+        console.log("Motivo:", atencion.motivo);
+        console.log("Tipo:", atencion.tipo);
+        console.log("Inicio:", atencion.horaAtencion);
+        console.log("Finalización:", atencion.horaFinalizacion);
+    });
+}
+
+console.log("\nVALIDACIÓN DE SALA VACÍA");
+const siguiente = recepcion.llamarSiguiente();
+if (siguiente === null) {
+    console.log("No hay mascotas esperando en la sala.");
+} else {
+    console.log("Siguiente mascota:", siguiente.mascota);
+}

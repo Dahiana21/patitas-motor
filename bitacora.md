@@ -151,3 +151,33 @@ Decidí implementar la pila utilizando nodos porque ya tenemos la clase Nodo des
 
 Elegí nodos en lugar de un arreglo porque permiten agregar y eliminar elementos del tope actualizando únicamente las referencias, sin desplazar otros elementos. Un arreglo con push() y pop() también sería una opción válida, aunque estas operaciones tienen complejidad O(1).
 
+TABLA DE FIFO Y LIFO
+
+| Estructura | Principio | Uso en Patitas | Operaciones principales y complejidad |
+|---|---|---|---|
+| **Nodo** | Secuencial | Almacena un dato y una referencia al siguiente nodo. | Crear nodo: O(1). Acceder al dato: O(1). |
+| **ListaEnlazada** | Secuencial | Guarda las atenciones del historial clínico de cada mascota. | Agregar al inicio: O(1). Agregar al final: O(1). Buscar: O(n). Eliminar: O(n). Recorrer: O(n). |
+| **Cola** | FIFO | Organiza los turnos de las mascotas según su llegada. | Encolar: O(1). Desencolar: O(1). Ver frente: O(1). |
+| **Pila** | LIFO | Guarda las acciones realizadas para deshacerlas o rehacerlas. | Apilar: O(1). Desapilar: O(1). Ver tope: O(1). |
+| **Map** | Clave-valor | Permite encontrar el historial de una mascota utilizando su nombre. | `set()`: O(1) promedio. `get()`: O(1) promedio. `has()`: O(1) promedio. |
+
+### Explicación
+
+**Lista enlazada:** permite guardar las consultas veterinarias mediante nodos conectados. Podemos agregar al inicio o al final en O(1), pero buscar una atención puede requerir recorrer toda la lista.
+
+**Cola (FIFO):** el primero en llegar es el primero en salir. Se utiliza para administrar los turnos de la clínica. En `Recepcion` tenemos dos colas: urgencias y generales.
+
+**Pila (LIFO):** el último elemento agregado es el primero en salir. En `Editor` utilizamos dos pilas: una para deshacer acciones y otra para rehacerlas.
+
+**Map:** permite organizar los historiales por nombre de mascota. Cada clave contiene una lista enlazada independiente.
+
+### Conclusión
+
+En Patitas utilizamos diferentes estructuras según la necesidad:
+
+- **ListaEnlazada:** almacenar historiales clínicos.
+- **Cola:** administrar turnos y respetar prioridades.
+- **Pila:** deshacer y rehacer acciones.
+- **Map:** encontrar el historial de cada mascota.
+
+Estas estructuras trabajan juntas para registrar las atenciones y administrar correctamente la recepción de la clínica.
