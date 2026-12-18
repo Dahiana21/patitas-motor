@@ -145,3 +145,9 @@ Orden
 Conclusion: Toby -> Luna -> Kira -> Rocky -> Max -> Simón -> Nala
 La atención comienza a las 8:00 y termina a las 10:20.
 Las urgencias tienen prioridad sobre las consultas generales, pero no interrumpen una atención que ya comenzó.
+
+Decision del MiniReto 7
+Decidí implementar la pila utilizando nodos porque ya tenemos la clase Nodo desarrollada en el proyecto. Cada nodo apunta al siguiente y utilizamos una referencia llamada tope para saber cuál fue el último elemento agregado. Todas las operaciones tienen complejidad temporal O(1), porque no necesitamos recorrer la pila.
+
+Elegí nodos en lugar de un arreglo porque permiten agregar y eliminar elementos del tope actualizando únicamente las referencias, sin desplazar otros elementos. Un arreglo con push() y pop() también sería una opción válida, aunque estas operaciones tienen complejidad O(1).
+
