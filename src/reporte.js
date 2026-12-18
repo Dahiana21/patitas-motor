@@ -1,5 +1,6 @@
 const {RegistroClinico} = require("./RegistroClinico");
 const registro = new RegistroClinico;
+const {ListaEnlazada} = require("./ListaEnlazada");
 
 //Historial de Lola
 registro.registrarAtencion("Lola",{
@@ -94,4 +95,56 @@ for (const[mascota, historial] of registro.historiales){
     } else {
         console.log("Ultima vacunacion: sin registro");
     }
+}
+
+console.log("\nPRUEBAS ITERATIVAS VS RECURSIVAS");
+const mascotas = ["Lola", "Toby", "Mía"];
+for (const mascota of mascotas) {
+    const historial = registro.historiales.get(mascota);
+    console.log("\nMascota:", mascota);
+    console.log("Tamaño iterativo:", historial.obtenerTamanio());
+    console.log("Tamaño recursivo:", historial.tamanioRecursivo());
+
+    let costoIterativo = 0;
+    historial.recorrer((atencion) => {
+        costoIterativo += atencion.costo;
+    });
+    console.log("Costo iterativo:", costoIterativo);
+    console.log("Costo recursivo:", historial.costoTotalRecursivo());
+
+    
+    const condicion = (atencion) => atencion.costo > 100000;
+    const busquedaIterativa = historial.buscar(condicion);
+    const busquedaRecursiva = historial.buscarRecursivo(condicion);
+
+    console.log("Búsqueda iterativa:", busquedaIterativa);
+    console.log("Búsqueda recursiva:", busquedaRecursiva);
+
+   
+    console.log("Orden inverso iterativo:");
+    const atenciones = historial.aArreglo();
+    for (let i = atenciones.length - 1; i >= 0; i--) {
+        console.log(atenciones[i]);
+    }
+
+    console.log("Orden inverso recursivo:");
+    historial.imprimirAlReves();
+}
+
+console.log("\nPRUEBA CON 100.000 ATENCIONES");
+
+const listaGrande = new ListaEnlazada();
+for (let i = 0; i < 100000; i++) {
+    listaGrande.agregarAlFinal({
+        fecha: "18/12",
+        motivo: "Consulta " + i,
+        costo: 60000
+    });
+}
+console.log("Tamaño iterativo:", listaGrande.obtenerTamanio());
+try {
+    console.log("Tamaño recursivo:", listaGrande.tamanioRecursivo());
+} catch (error) {
+    console.log("Error:", error.name);
+    console.log("Mensaje:", error.message);
 }

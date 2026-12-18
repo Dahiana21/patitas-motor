@@ -232,3 +232,51 @@ Resultado correcto:
 $630.000 + $150.000 = $780.000.
 $780.000 - $78.000 (10 %) = $702.000.
 Conclusión: el descuento debe aplicarse una sola vez al total. Por eso utilizamos sumarPrecios() para sumar recursivamente y precioPaquete() para aplicar el descuento al final.
+
+imprimirAlReves()
+Este método muestra las atenciones desde la más reciente hasta la más antigua.
+La función recorre los nodos hasta llegar a null. Después, las llamadas regresan y muestran los datos en orden contrario.
+
+Ejemplo:
+
+A → B → C → null
+
+Resultado: C → B → A
+
+La pila de llamadas permite invertir el orden sin usar arreglos ni pilas adicionales.
+
+Tiempo: O(n).
+
+Espacio: O(n) por las llamadas recursivas.
+
+## MiniReto 11 – Comparación de métodos
+
+### Prueba con 100.000 nodos
+
+Se creó una lista enlazada con 100.000 atenciones.
+
+- Versión iterativa: devuelve 100.000.
+- Versión recursiva: produce `RangeError: Maximum call stack size exceeded`.
+
+Esto ocurre porque cada llamada recursiva ocupa memoria en la pila de llamadas. Con muchos nodos, la pila supera su límite.
+
+La memoria adicional de la recursión es O(n), mientras que la versión iterativa utiliza O(1).
+
+### Comparación de complejidad
+
+| Operación | Tiempo iterativo | Memoria iterativa | Tiempo recursivo | Memoria recursiva |
+|---|---|---|---|---|
+| Contar nodos | O(n) | O(1) | O(n) | O(n) |
+| Sumar costos | O(n) | O(1) | O(n) | O(n) |
+| Buscar atención | O(n) | O(1) | O(n) | O(n) |
+| Imprimir al revés | O(n) | O(n) usando arreglo | O(n) | O(n) |
+
+### Decisiones para el motor
+
+- **Contar nodos:** mantener `obtenerTamanio()` porque utiliza O(1) en tiempo y memoria al consultar el contador almacenado.
+- **Sumar costos:** mantener la versión iterativa porque evita el desbordamiento de pila.
+- **Buscar atención:** mantener `buscar()` porque utiliza memoria O(1) y funciona con listas grandes.
+- **Imprimir al revés:** mantener `imprimirAlReves()` para historiales pequeños porque no necesita arreglos adicionales, aunque puede fallar con listas muy grandes.
+
+**Conclusión:** la recursividad facilita algunas operaciones, pero consume más memoria por la pila de llamadas. Para listas grandes es preferible utilizar ciclos.
+
