@@ -1,6 +1,6 @@
-const {RegistroClinico} = require("./RegistroClinico");
+const {RegistroClinico} = require("./dominio/RegistroClinico");
 const registro = new RegistroClinico;
-const {ListaEnlazada} = require("./ListaEnlazada");
+const {ListaEnlazada} = require("./estructuras/ListaEnlazada");
 
 //Historial de Lola
 registro.registrarAtencion("Lola",{

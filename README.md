@@ -1,269 +1,67 @@
-# 🐾 Patitas – Motor Veterinario
+# Patitas v1.0
 
-**Versión:v0.1, v0.2, v0.3**
+Patitas es un motor de consola para una clínica veterinaria. Organiza los turnos, guarda las atenciones de cada mascota y permite corregirlas. El catálogo agrupa los servicios por especialidad y calcula el precio de cada paquete. Los datos se mantienen en memoria durante la ejecución.
 
-## Descripción del proyecto
+## Cómo ejecutar Patitas
 
-Patitas es un proyecto desarrollado en JavaScript que permite registrar y consultar los historiales clínicos de diferentes mascotas utilizando listas simplemente enlazadas.
+Abre una terminal en la carpeta que contiene `demo.js`. Solo necesitas Node.js (probado con la versión 22.23.3). El proyecto usa CommonJS y módulos incluidos en Node.js.
 
-El sistema guarda las atenciones veterinarias de Lola, Toby y Mía, incluyendo la fecha, el motivo de consulta, el veterinario y el costo.
+### Demostración
 
-También permite generar reportes con el número de atenciones, el costo total y la última vacunación registrada de cada mascota.
-
-En la versión **v0.2**, el sistema incorpora nuevas funcionalidades para administrar los turnos de la clínica, dar prioridad a las urgencias y corregir errores en los registros mediante acciones de deshacer y rehacer.
-
-## Tecnologías utilizadas
-
-- JavaScript
-- Node.js
-- Git y GitHub
-
-## Estructuras de datos utilizadas
-
-### 1. Nodo (`Nodo.js`)
-
-Representa cada elemento de las estructuras enlazadas.
-
-Contiene dos propiedades:
-
-- `dato`: almacena la información.
-- `siguiente`: guarda la referencia al siguiente nodo.
-
-### 2. Lista simplemente enlazada (`ListaEnlazada.js`)
-
-Permite almacenar y administrar los nodos.
-
-Contiene las referencias `cabeza`, `cola` y `tamanio`.
-
-Entre sus operaciones están agregar nodos al inicio o al final, recorrer, buscar, insertar después de un nodo y eliminar.
-
-Se utiliza para almacenar los historiales clínicos de las mascotas.
-
-### 3. Map (`RegistroClinico.js`)
-
-Se utiliza para organizar los historiales clínicos.
-
-Cada mascota tiene su nombre como clave y una lista enlazada como valor.
-
-Ejemplo:
-
-```text
-Lola → ListaEnlazada
-Toby → ListaEnlazada
-Mía  → ListaEnlazada
+```sh
+node demo.js
 ```
 
-### 4. Objetos JavaScript
+1. El catálogo muestra las categorías, sus servicios y precios. La sangría indica el nivel de cada elemento.
+2. Lola y Toby llegan antes que Mía. Como Mía llega por una urgencia, pasa primero. Lola y Toby conservan su orden.
+3. El editor cambia la atención de Toby de «Vacunación» a «Vacuna contra la rabia». La corrección consta de una eliminación y una adición. Para revertirla o repetirla se ejecutan dos acciones.
+4. Los historiales muestran la atención final de cada mascota.
+5. La búsqueda devuelve **Patitas > Vacunas > Rabia**. El servicio cuesta $45.000. El paquete incluye también la triple felina y cuesta $117.000 tras aplicar el 10 % de descuento.
 
-Cada atención veterinaria se representa mediante un objeto.
+### Pruebas
 
-En el registro clínico inicial contiene fecha, motivo, veterinario y costo.
-
-En la simulación también se almacenan datos como el tipo de atención y las horas de inicio y finalización.
-
-### 5. Cola FIFO (`Cola.js`)
-
-La cola funciona con el principio **FIFO (First In, First Out)**: el primero en entrar es el primero en salir.
-
-Se implementó utilizando nodos y contiene los métodos:
-
-- `encolar()`
-- `desencolar()`
-- `verFrente()`
-- `estaVacia()`
-- `tamanio()`
-
-Las operaciones principales tienen complejidad temporal **O(1)**.
-
-Se utiliza para administrar los turnos de las mascotas.
-
-### 6. Recepción con prioridades (`Recepcion.js`)
-
-La recepción utiliza dos colas:
-
-- `urgencias`: almacena los pacientes que requieren atención urgente.
-- `generales`: almacena los pacientes de consulta general.
-
-Las urgencias tienen prioridad sobre las consultas generales, pero dentro de cada cola se respeta el orden de llegada.
-
-El sistema permite registrar las llegadas y llamar al siguiente paciente.
-
-### 7. Pila LIFO (`Pila.js`)
-
-La pila funciona con el principio **LIFO (Last In, First Out)**: el último elemento en entrar es el primero en salir.
-
-Se implementó utilizando nodos.
-
-Contiene los métodos:
-
-- `apilar()`
-- `desapilar()`
-- `verTope()`
-- `estaVacia()`
-- `tamanio()`
-
-Todas estas operaciones tienen complejidad temporal **O(1)**.
-
-### 8. Editor clínico (`Editor.js`)
-
-Permite administrar las atenciones veterinarias y corregir errores.
-
-Contiene cuatro métodos principales:
-
-- `agregar()`: registra una nueva atención.
-- `eliminar()`: elimina una atención del historial.
-- `deshacer()`: revierte la última acción.
-- `rehacer()`: vuelve a ejecutar una acción deshecha.
-
-Utiliza dos pilas:
-
-```text
-Pila de deshacer → Acciones realizadas
-
-Pila de rehacer → Acciones deshechas
+```sh
+node pruebas/todo.js
 ```
 
-Cuando se realiza una acción nueva, la pila de rehacer se vacía.
+Cada caso imprime **OK** o **FALLA** y su nombre. Si falla una comprobación, el programa muestra el error, continúa con las demás y termina con código 1. Una ejecución correcta muestra 16 resultados OK y termina con código 0.
 
-## Estructura del proyecto
+## Cómo está organizado el motor
 
-```text
-patitas-motor/
-│
-├── src/
-│   ├── Nodo.js
-│   ├── ListaEnlazada.js
-│   ├── RegistroClinico.js
-│   ├── Cola.js
-│   ├── Recepcion.js
-│   ├── Pila.js
-│   ├── Editor.js
-│   ├── reporte.js
-│   └── simulacion.js
-│
-├── pruebas/
-│   ├── nodos.js
-│   ├── lista.js
-│   ├── cola.js
-│   └── editor.js
-│
-├── bitacora.md
-└── README.md
-```
+### Estructuras en `src/estructuras/`
 
-## Cómo ejecutar el proyecto
+- **Nodo.js** guarda un dato y una referencia al siguiente nodo. El último apunta a `null`.
+- **ListaEnlazada.js** mantiene cabeza, cola y tamaño. Cada historial tiene una lista propia. La cola permite añadir una consulta al final sin recorrer las anteriores.
+- **Cola.js** conserva el frente y el final de la fila. Sale primero quien llegó primero (FIFO).
+- **Pila.js** añade y retira acciones por el tope. Sale primero la última acción guardada (LIFO).
 
-### Requisitos
+### Módulos en `src/dominio/`
 
-Tener Node.js instalado.
+- **RegistroClinico.js** usa un `Map` cuya clave es el nombre de la mascota y cuyo valor es una lista de atenciones. La primera atención crea la lista. Dos mascotas con el mismo nombre compartirían historial.
+- **Recepcion.js** separa los turnos de tipo `Urgencia` de los generales en dos colas. Al llamar al siguiente paciente consulta primero las urgencias.
+- **Editor.js** administra un registro clínico y dos pilas. Al deshacer, la acción pasa a la pila de rehacer. Una edición nueva vacía esa pila. Para poder deshacer un cambio, usa el editor sobre su propio registro.
+- **catalogo.js** representa un árbol de categorías con objetos y arreglos de servicios y subcategorías. La búsqueda compara nombres exactos y devuelve `null` si el servicio no existe. El paquete suma todos los servicios de la rama y descuenta el 10 %.
 
-Abrir una terminal en la carpeta principal del proyecto `patitas-motor`.
+Desde la raíz, `demo.js` importa los módulos con rutas como `require('./src/dominio/Editor')`. Desde `pruebas/todo.js` la ruta equivalente es `require('../src/dominio/Editor')`. Los ejemplos anteriores se ejecutan con `node src/reporte.js` y `node src/simulacion.js`.
 
-### 1. Ejecutar el reporte clínico
+## Complejidad de las operaciones
 
-```bash
-node src/reporte.js
-```
+Se indica el peor caso, salvo los promedios de Map. Se supone que comparar un dato y ejecutar una función de visita cuestan O(1). El espacio adicional incluye el resultado y la pila de llamadas. **n** es la cantidad de atenciones del historial, **N** suma categorías y servicios de la rama, **h** es su altura en niveles y **k** cuenta los servicios que cumplen el filtro. Para la impresión, **L** es la longitud total del texto generado, incluida la sangría.
 
-Este comando muestra los historiales clínicos de Lola, Toby y Mía, incluyendo el número de atenciones, el costo total y la última vacunación registrada.
-
-### 2. Ejecutar la simulación completa
-
-```bash
-node src/simulacion.js
-```
-
-Este comando ejecuta la simulación de una mañana en la clínica veterinaria.
-
-Durante la simulación:
-
-1. Las mascotas llegan a diferentes horas.
-2. La recepción organiza los turnos según su prioridad.
-3. Cada atención dura 20 minutos.
-4. Se calculan los tiempos de espera.
-5. Las atenciones terminadas se registran mediante `Editor`.
-6. Se simula un error de registro y se corrige utilizando `deshacer()`.
-7. Se muestran los reportes y los historiales actualizados.
-8. Se comprueba que llamar al siguiente con la sala vacía no produce errores.
-
-### 3. Ejecutar las pruebas
-
-**Pruebas de nodos:**
-
-```bash
-node pruebas/nodos.js
-```
-
-**Pruebas de listas enlazadas:**
-
-```bash
-node pruebas/lista.js
-```
-
-**Pruebas de colas FIFO:**
-
-```bash
-node pruebas/cola.js
-```
-
-**Pruebas del editor y las pilas:**
-
-```bash
-node pruebas/editor.js
-```
-
-## Resultados del proyecto
-
-### Historiales clínicos iniciales
-
-| Mascota | Atenciones | Costo total | Última vacunación |
-|---|---:|---:|---|
-| Lola | 3 | $275.000 | 02/02 |
-| Toby | 3 | $265.000 | 05/04 |
-| Mía | 2 | $280.000 | Sin registro |
-
-### Simulación de atención con prioridades
-
-Durante la mañana se atendieron siete mascotas.
-
-El orden de atención fue:
-
-```text
-Toby → Luna → Kira → Rocky → Max → Simón → Nala
-```
-
-**Promedio de espera de urgencias:** 8.33 minutos.
-
-**Promedio de espera de consultas generales:** 58.75 minutos.
-
-La simulación comienza a las 8:00 y termina a las 10:20.
-
-### Corrección de errores
-
-Durante la simulación se registró por error una atención de Nala en el historial de Toby.
-
-Se utilizó `deshacer()` para eliminar el registro equivocado y posteriormente se agregó la atención al historial correcto.
-
-Al finalizar, las siete mascotas tenían registrada su atención correspondiente.
-
-## Complejidad de las estructuras
-
-| Estructura | Operación | Complejidad temporal |
-|---|---|---|
-| ListaEnlazada | Agregar al inicio | O(1) |
-| ListaEnlazada | Agregar al final | O(1) |
-| ListaEnlazada | Buscar | O(n) |
-| ListaEnlazada | Eliminar | O(n) |
-| Cola | Encolar | O(1) |
-| Cola | Desencolar | O(1) |
-| Pila | Apilar | O(1) |
-| Pila | Desapilar | O(1) |
-| Map | Buscar por clave | O(1) promedio |
-
-## Conclusión
-
-El proyecto Patitas permitió comprender cómo funcionan las listas simplemente enlazadas, las colas FIFO, las pilas LIFO y los mapas.
-
-En la versión v0.2 se integraron estas estructuras para administrar historiales clínicos, organizar pacientes según su prioridad y corregir errores mediante deshacer y rehacer.
-
-También se comprobó el funcionamiento del sistema mediante una simulación completa de siete atenciones veterinarias, respetando los tiempos de llegada, las prioridades y los tiempos de espera.
+| Estructura | Operaciones | Tiempo | Espacio adicional |
+| --- | --- | --- | --- |
+| Nodo y objeto de atención | Crear, leer o modificar un campo | O(1) | O(1) |
+| Lista enlazada | agregarAlInicio, agregarAlFinal, estaVacia, obtenerTamanio | O(1) | O(1) |
+| Lista enlazada | recorrer, buscar, insertarDespuesDe, eliminar | O(n) | O(1) |
+| Lista enlazada | aArreglo | O(n) | O(n) |
+| Lista enlazada | tamanioRecursivo, costoTotalRecursivo, buscarRecursivo, imprimirAlReves | O(n) | O(n) |
+| Cola | encolar, desencolar, verFrente, estaVacia, tamanio | O(1) | O(1) |
+| Pila | apilar, desapilar, verTope, estaVacia, tamanio | O(1) | O(1) |
+| Map de historiales | has, get, set, registrarAtencion | O(1) promedio amortizado | O(1) amortizado |
+| Recepción con dos colas | registrarLlegada, llamarSiguiente | O(1) | O(1) |
+| Editor con dos pilas | agregar, rehacer una adición | O(1) promedio amortizado | O(1) amortizado |
+| Editor con dos pilas | eliminar, deshacer, rehacer una eliminación | O(n) | O(1) |
+| Árbol del catálogo | contarServicios, profundidad, buscarServicio, sumarPrecios, precioPaquete | O(N) | O(h) |
+| Árbol del catálogo | listarCatalogo | O(N + L) | O(h²) con las sangrías activas |
+| Árbol del catálogo | rutaDeServicio, que copia la ruta al subir cada nivel | O(N + h²) | O(h) |
+| Árbol del catálogo | serviciosEnRango, que combina los resultados de cada rama | O(N + k·h) amortizado | O(h + k) |

@@ -1,4 +1,4 @@
-const {ListaEnlazada} = require ("../src/ListaEnlazada");
+const {ListaEnlazada} = require ("../src/estructuras/ListaEnlazada");
 const historial = new ListaEnlazada();
 
 console.log("Caso 1: Agregar al inicio de una lista vacia")
